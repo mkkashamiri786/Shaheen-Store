@@ -4,9 +4,9 @@
    Sab cheezein " " quotes ke andar likho. */
 window.PROJECTS = window.PROJECTS || [];
 window.PROJECTS.push({
-  name: "Shaheen Free Hosting",
-  info: "Shaheen Free Hosting HTML,CSS,JS & ZIP",
-  image: "https://i.postimg.cc/zXRHN9Jd/file-0000000003ac92089ba47eedb068601c.png",
+  name: "Shaheen Age Calculator",
+  info: "Apni date of birth enter karo aur seconds mein apni exact age years, months aur days mein calculate karo.",
+  image: "https://i.postimg.cc/5Nw8c6qT/file-00000000daf09208978edfe54950a16f.png",
   type: "free",
-  link: "http://shaheen-hosting.xo.je/",
+  link: "http://shaheen-hosting.xo.je/view.php?site=life-measured",
 });
