@@ -1,9 +1,0 @@
-{
-  "name": "shaheen-tv-store",
-  "version": "2.0.0",
-  "private": true,
-  "description": "SHAHEEN TV STORE \u2014 HTML store + admin panel with Auto-Sync (Vercel Blob)",
-  "dependencies": {
-    "@vercel/blob": "^3.0.1"
-  }
-}
