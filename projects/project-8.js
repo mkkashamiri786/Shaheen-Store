@@ -8,5 +8,5 @@ window.PROJECTS.push({
   info: "Read and explore the Holy Quran with beautiful Islamic design. Quran Kareem for daily recitation and spiritual guidance.",
   image: "https://i.postimg.cc/CK1zP1Kx/file-000000009eac91f48beba35923f5ef15.png",
   type: "free",
-  link: "YOUR_PROJECT_LINK",
+  link: "https://al-quran-786.vercel.app/",
 });
