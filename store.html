@@ -1,0 +1,666 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0a0e1a" />
+<meta name="description" content="Shaheen Store — Official Store. Store yahin kholo, refresh karo, full screen dekho aur WhatsApp Channel join karo." />
+<meta property="og:title" content="Shaheen Store" />
+<meta property="og:description" content="Shaheen Store — Official Store · Online. Store kholo aur WhatsApp Channel join karo." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://shaheen-store-eight.vercel.app/" />
+<title>Shaheen Store</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322c55e'/%3E%3Cstop offset='.55' stop-color='%2306b6d4'/%3E%3Cstop offset='1' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E" />
+<!-- Store ka asal address bina www wala hai (www par SSL certificate match nahi karta,
+     is liye browser iframe mein www wala address kholne se inkaar kar deta hai).
+     Dono hosts se pehle se connection bana lo taake jo bhi try ho, foran khule. -->
+<link rel="preconnect" href="https://shaheentv.xo.je" />
+<link rel="preconnect" href="https://www.shaheentv.xo.je" />
+<link rel="dns-prefetch" href="https://shaheen-store-eight.vercel.app" />
+<link rel="dns-prefetch" href="https://https://shaheen-store-eight.vercel.app/" />
+<style>
+  :root{
+    --bg:#0a0e1a;
+    --panel:rgba(255,255,255,.055);
+    --panel-2:rgba(255,255,255,.09);
+    --line:rgba(255,255,255,.11);
+    --text:#f4f7fb;
+    --muted:#9aa7bd;
+    --green:#22c55e;
+    --wa:#25d366;
+    --cyan:#06b6d4;
+    --violet:#8b5cf6;
+    --danger:#f59e0b;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:
+      radial-gradient(720px 360px at 12% -80px, rgba(34,197,94,.16), transparent 60%),
+      radial-gradient(720px 380px at 92% -90px, rgba(139,92,246,.18), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    height:100dvh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+  /* ---------- top progress ---------- */
+  #progress{
+    position:fixed;inset:0 auto auto 0;height:3px;width:0;z-index:60;
+    background:linear-gradient(90deg,var(--green),var(--cyan),var(--violet));
+    box-shadow:0 0 14px rgba(6,182,212,.65);
+    opacity:0;transition:width .35s ease,opacity .3s ease;
+    pointer-events:none;
+  }
+  #progress.on{opacity:1}
+
+  /* ---------- header ---------- */
+  header{
+    flex:0 0 auto;
+    display:flex;align-items:center;gap:14px;
+    padding:calc(10px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));
+    background:rgba(10,14,26,.72);
+    backdrop-filter:blur(18px) saturate(150%);
+    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    border-bottom:1px solid var(--line);
+    z-index:40;
+  }
+  .brand{display:flex;align-items:center;gap:12px;min-width:0;margin-right:auto}
+  .logo{
+    flex:0 0 auto;width:44px;height:44px;border-radius:13px;
+    display:grid;place-items:center;
+    font-size:23px;font-weight:800;letter-spacing:-.02em;color:#fff;
+    background:linear-gradient(135deg,var(--green),var(--cyan) 55%,var(--violet));
+    box-shadow:0 8px 22px rgba(6,182,212,.32), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .brand-text{min-width:0;line-height:1.15}
+  .brand-name{
+    display:flex;align-items:center;gap:8px;
+    font-size:19px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+  }
+  .live-dot{
+    flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:var(--green);
+    box-shadow:0 0 0 0 rgba(34,197,94,.55);
+    animation:pulse 2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}
+    70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}
+    100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}
+  }
+  .live-dot.off{background:var(--danger);animation:none;box-shadow:none}
+  .brand-sub{font-size:12.5px;color:var(--muted);white-space:nowrap;margin-top:2px}
+  .brand-sub b{color:#c7d2e4;font-weight:600}
+
+  nav{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    min-height:40px;padding:0 14px;border-radius:11px;
+    background:var(--panel);border:1px solid var(--line);
+    font-size:13.5px;font-weight:650;white-space:nowrap;
+    transition:background .15s ease,transform .1s ease,border-color .15s ease;
+  }
+  .btn:hover{background:var(--panel-2);border-color:rgba(255,255,255,.2)}
+  .btn:active{transform:scale(.96)}
+  .btn svg{width:17px;height:17px;flex:0 0 auto}
+  .btn .spin{animation:rot .7s linear infinite}
+  @keyframes rot{to{transform:rotate(360deg)}}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--green),#0ea968);
+    border-color:rgba(255,255,255,.18);color:#fff;
+    box-shadow:0 6px 18px rgba(34,197,94,.28);
+  }
+  .btn-primary:hover{background:linear-gradient(135deg,#2bd968,#12b978)}
+  .btn-wa{background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.4);color:#7bf0a8}
+  .btn-wa:hover{background:rgba(37,211,102,.22);border-color:rgba(37,211,102,.6)}
+  /* Hamesha nazar aane wala help button: store iframe mein na khule to
+     visitor ek tap mein store direct khol sakta hai, phansa nahi rehta. */
+  .btn-help{color:#a5e3f5;border-color:rgba(6,182,212,.45);background:rgba(6,182,212,.1)}
+  .btn-help:hover{background:rgba(6,182,212,.2);border-color:rgba(6,182,212,.65)}
+
+  /* ---------- offline banner ---------- */
+  #netBanner{
+    flex:0 0 auto;display:none;align-items:center;justify-content:center;gap:8px;
+    padding:9px 16px;font-size:13.5px;font-weight:600;text-align:center;
+    background:rgba(245,158,11,.16);color:#fcd34d;border-bottom:1px solid rgba(245,158,11,.35);
+  }
+  #netBanner.show{display:flex}
+  #netBanner.ok{background:rgba(34,197,94,.15);color:#86efac;border-bottom-color:rgba(34,197,94,.35)}
+
+  /* ---------- store frame ---------- */
+  main{flex:1 1 auto;position:relative;min-height:0;background:#0d1220}
+  main:fullscreen{background:var(--bg)}
+  iframe#store{
+    position:absolute;inset:0;width:100%;height:100%;
+    border:0;display:block;background:#fff;
+  }
+
+  /* ---------- loading overlay ---------- */
+  #loader{
+    position:absolute;inset:0;z-index:20;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:14px;padding:28px;text-align:center;
+    background:
+      radial-gradient(560px 300px at 50% 32%, rgba(6,182,212,.14), transparent 65%),
+      rgba(10,14,26,.94);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    transition:opacity .35s ease;
+  }
+  #loader.hide{opacity:0;pointer-events:none}
+  .loader-logo{
+    width:68px;height:68px;border-radius:20px;display:grid;place-items:center;
+    font-size:36px;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,var(--green),var(--cyan) 55%,var(--violet));
+    box-shadow:0 14px 36px rgba(6,182,212,.35), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .spinner{
+    width:38px;height:38px;border-radius:50%;
+    border:3.5px solid rgba(255,255,255,.14);border-top-color:var(--cyan);
+    animation:rot .75s linear infinite;
+  }
+  #loader h1{font-size:21px;font-weight:800;letter-spacing:-.02em}
+  #loader p{font-size:14.5px;color:var(--muted);max-width:400px;line-height:1.55}
+  .loader-actions{display:none;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px}
+  .loader-actions.show{display:flex}
+  .loader-actions .btn{width:auto;height:auto;min-height:46px;padding:0 20px;font-size:14.5px;border-radius:13px}
+
+  /* ---------- floating WhatsApp (mobile) ---------- */
+  #waFloat{
+    display:none;position:fixed;z-index:50;
+    right:max(16px,env(safe-area-inset-right,0px));
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:58px;height:58px;border-radius:50%;
+    align-items:center;justify-content:center;
+    background:var(--wa);color:#fff;
+    box-shadow:0 10px 28px rgba(37,211,102,.45), inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .12s ease;
+  }
+  #waFloat:active{transform:scale(.92)}
+  #waFloat svg{width:30px;height:30px}
+
+  /* Mobile help pill header se bahar rakha hai: header ka backdrop-filter
+     fixed elements ko apne andar qaid kar deta hai, pill nazar hi nahi aata. */
+  #helpFloat{display:none}
+
+  /* ---------- toast ---------- */
+  #toast{
+    position:fixed;left:50%;z-index:70;
+    bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    transform:translate(-50%,16px);
+    max-width:min(92vw,420px);padding:12px 18px;border-radius:13px;
+    background:rgba(20,27,45,.92);border:1px solid var(--line);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    font-size:14px;font-weight:600;text-align:center;
+    box-shadow:0 14px 36px rgba(0,0,0,.45);
+    opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  .kbd-hint{font-size:11px;color:var(--muted);opacity:.75}
+  @media (hover:none){.kbd-hint{display:none}}
+
+  /* ---------- darmiyani screen: sirf icons, help ka text rehta hai ---------- */
+  @media (max-width:1180px){
+    nav .btn{width:40px;padding:0}
+    nav .btn .lbl{display:none}
+    nav .btn-help{width:auto;padding:0 13px}
+    nav .btn-help .lbl{display:inline}
+  }
+
+  /* ---------- mobile ---------- */
+  @media (max-width:760px){
+    header{gap:8px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-right:max(10px,env(safe-area-inset-right,0px))}
+    .brand{gap:9px}
+    .logo{width:38px;height:38px;border-radius:11px;font-size:20px}
+    .brand-name{font-size:15px;gap:6px}
+    .brand-sub{font-size:11px}
+    nav{gap:5px}
+    .btn{width:38px;height:40px;min-height:40px;padding:0;border-radius:11px}
+    .btn svg{width:16px;height:16px}
+    .btn .lbl{display:none}
+    .btn-wa-header{display:none}
+    #waFloat{display:flex}
+    /* Header wala help button mobile par chhup jata hai; uski jagah
+       neeche-left floating pill aata hai taake madad hamesha ek tap door rahe. */
+    nav .btn-help{display:none}
+    #helpFloat{
+      display:inline-flex;align-items:center;gap:7px;
+      position:fixed;z-index:50;
+      left:max(12px,env(safe-area-inset-left,0px));
+      bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+      height:42px;padding:0 15px;border-radius:999px;
+      font-size:13px;font-weight:650;white-space:nowrap;color:#dff6fd;
+      background:rgba(13,42,56,.88);border:1px solid rgba(6,182,212,.55);
+      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      box-shadow:0 10px 26px rgba(0,0,0,.42);
+      transition:transform .12s ease;
+    }
+    #helpFloat:active{transform:scale(.96)}
+    #helpFloat svg{width:16px;height:16px;flex:0 0 auto}
+    #toast{bottom:calc(78px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  }
+  @media (max-width:380px){
+    .brand-sub{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .live-dot,.spinner,.btn .spin{animation:none}
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+
+<div id="progress" aria-hidden="true"></div>
+
+<div id="netBanner" role="status" aria-live="polite"></div>
+
+<main id="frameWrap">
+  <!--
+    Iframe ko store ki har feature ki ijazat di gayi hai (payment, fullscreen,
+    video, clipboard, camera/mic, location, share) aur sandbox bilkul nahi lagaya,
+    kyunke sandbox store ke login/cart/scripts tor deta hai.
+    Pehla address bina www wala hai: www wale par SSL certificate match nahi karta,
+    is liye browser usay iframe mein kholne se inkaar kar deta hai.
+  -->
+  <iframe
+    id="store"
+    src="https://shaheen-store-eight.vercel.app/"
+    title="Shaheen TV Store"
+    loading="eager"
+    fetchpriority="high"
+    allow="payment *; fullscreen *; autoplay; encrypted-media; clipboard-read; clipboard-write; camera; microphone; geolocation; web-share"
+    allowfullscreen
+    referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+  <div id="loader" role="status" aria-live="polite">
+    <div class="loader-logo" aria-hidden="true">S</div>
+    <div class="spinner" id="spinner" aria-hidden="true"></div>
+    <h1 id="loaderTitle">Store load ho raha hai…</h1>
+    <p id="loaderText">Bas thodi dair — Shaheen Store aapke liye khul raha hai.</p>
+    <div class="loader-actions" id="loaderActions">
+      <a class="btn btn-primary" href="https://shaheen-store-eight.vercel.app/" target="_blank" rel="noopener" aria-label="Store direct kholo">Store Direct Kholo</a>
+      <button class="btn" id="btnRetry" type="button" aria-label="Store dobara load karo">Dobara Try Karo</button>
+      <button class="btn" id="btnDismiss" type="button" aria-label="Phir bhi store dekho">Phir Bhi Dekho</button>
+    </div>
+    <div class="kbd-hint">Keyboard: <b>R</b> = Refresh · <b>F</b> = Full Screen</div>
+  </div>
+</main>
+
+<a id="waFloat" href="https://whatsapp.com/channel/0029VaC5Nk40VycCVuNq362Q" target="_blank" rel="noopener" aria-label="WhatsApp Channel join karo" title="WhatsApp Channel">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35M12.04 2C6.56 2 2.1 6.45 2.1 11.93c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.47 0 9.93-4.45 9.93-9.93 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.23 8.21"/></svg>
+</a>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var HOSTS = [
+    "https://shaheen-store-eight.vercel.app/",
+    "https://shaheen-store-eight.vercel.app/"
+  ];
+  var STORE_URL = HOSTS[0];
+  var ATTEMPT_MS = 10000;
+
+  var frame = document.getElementById("store");
+  var wrap = document.getElementById("frameWrap");
+  var loader = document.getElementById("loader");
+  var loaderTitle = document.getElementById("loaderTitle");
+  var loaderText = document.getElementById("loaderText");
+  var loaderActions = document.getElementById("loaderActions");
+  var spinner = document.getElementById("spinner");
+  var progress = document.getElementById("progress");
+  var toastEl = document.getElementById("toast");
+  var banner = document.getElementById("netBanner");
+  var refreshIcon = document.getElementById("refreshIcon");
+
+  var attempt = 0;        /* HOSTS ka index jo abhi try ho raha hai */
+  var attemptSeq = 0;     /* purani attempt ke timers/fetch ko ignore karne ke liye */
+  var succeeded = false;  /* store iframe mein khul gaya */
+  var dismissed = false;  /* user ne "Phir Bhi Dekho" dabaya */
+  var fallbackShown = false;
+  var frameReady = false; /* iframe ne cross-origin page load kar liya */
+  var frameBlank = false; /* iframe abhi khaali (about:blank) hai */
+  var fetchDone = false;  /* store tak rasai ki jaanch mukammal */
+  var fetchOk = false;    /* store ne jawab diya */
+  var attemptTimer = null;
+  var graceTimer = null;
+  var blankTimer = null;
+  var failTimer = null;
+  var progressTimer = null;
+  var toastTimer = null;
+  var bannerTimer = null;
+
+  /* ---------- toast ---------- */
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
+  }
+
+  /* ---------- progress bar ---------- */
+  function startProgress() {
+    clearInterval(progressTimer);
+    var w = 8;
+    progress.classList.add("on");
+    progress.style.width = w + "%";
+    progressTimer = setInterval(function () {
+      w += (90 - w) * 0.09;
+      progress.style.width = w.toFixed(1) + "%";
+    }, 220);
+  }
+  function finishProgress() {
+    clearInterval(progressTimer);
+    progress.style.width = "100%";
+    setTimeout(function () {
+      progress.classList.remove("on");
+      setTimeout(function () { progress.style.width = "0"; }, 320);
+    }, 260);
+  }
+
+  function clearAttemptTimers() {
+    clearTimeout(attemptTimer);
+    clearTimeout(graceTimer);
+    clearTimeout(blankTimer);
+    clearTimeout(failTimer);
+  }
+
+  /* ---------- loading / fallback panel ---------- */
+  function showLoader(switching) {
+    loader.classList.remove("hide");
+    loaderActions.classList.remove("show");
+    spinner.style.display = "";
+    loaderTitle.textContent = "Store load ho raha hai…";
+    loaderText.textContent = switching
+      ? "Pehla link nahi khula — doosra link try kar raha hai…"
+      : "Bas thodi dair — Shaheen Store aapke liye khul raha hai.";
+    startProgress();
+  }
+  function showFallback(reason) {
+    if (succeeded || dismissed || fallbackShown) return;
+    fallbackShown = true;
+    clearAttemptTimers();
+    loader.classList.remove("hide");
+    spinner.style.display = "none";
+    if (reason === "blocked") {
+      loaderTitle.textContent = "Store iframe mein nahi khul raha";
+      loaderText.textContent = "Lagta hai store ne is page ke andar khulna block kiya hai, ya uski security setting rok rahi hai. Fikar nahi — neeche button se store direct khol lo, wahan sab kuch chalega.";
+    } else {
+      loaderTitle.textContent = "Store load hone mein time lag raha hai";
+      loaderText.textContent = "Internet slow ho sakta hai, ya store abhi jawab nahi de raha. Dobara try karo — ya store direct khol lo, wahan zaroor khulega.";
+    }
+    loaderActions.classList.add("show");
+    finishProgress();
+    refreshIcon.classList.remove("spin");
+  }
+  function hideLoader() {
+    succeeded = true;
+    clearAttemptTimers();
+    loader.classList.add("hide");
+    finishProgress();
+    refreshIcon.classList.remove("spin");
+  }
+
+  /*
+    Ek attempt fail ho gayi: agar doosra address baqi hai to wo try karo,
+    warna madad wala panel dikhao. Blank safha kabhi nahi chhortay.
+  */
+  function failAttempt(reason) {
+    if (succeeded || dismissed || fallbackShown) return;
+    clearAttemptTimers();
+    if (attempt < HOSTS.length - 1) {
+      startAttempt(attempt + 1, true, true);
+    } else {
+      showFallback(reason);
+    }
+  }
+
+  /*
+    Blocked frame ki pehchan: store cross-origin hai, is liye khulay hue store
+    ka document parha nahi ja sakta (contentDocument null aata hai). Block hua
+    frame khaali about:blank par atka rehta hai aur wo parha ja sakta hai.
+    Shuru mein bhi frame kuch dair about:blank hota hai (page aa raha hota hai),
+    is liye foran faisla nahi karte — thodi dair baad dobara dekhte hain, aur
+    tab tak store tak rasai ki jaanch bhi mukammal ho chuki hoti hai.
+  */
+  function frameIsBlank() {
+    try {
+      var doc = frame.contentDocument;
+      if (!doc) return false; /* cross-origin page khul gaya hai */
+      return doc.URL === "about:blank";
+    } catch (e) {
+      return false;
+    }
+  }
+  function scheduleBlankCheck(seq, delay) {
+    clearTimeout(blankTimer);
+    blankTimer = setTimeout(function () {
+      if (seq !== attemptSeq || succeeded || dismissed || fallbackShown) return;
+      if (!frameIsBlank()) { frameBlank = false; return; }
+      if (!fetchDone) { scheduleBlankCheck(seq, 2000); return; }
+      failAttempt("blocked");
+    }, delay);
+  }
+
+  /*
+    Block ya fail hua iframe bhi "load" event bhej deta hai (khaali ya browser
+    ka error page), is liye sirf us event par bharosa nahi kar sakte:
+    - Frame khaali about:blank par atka ho to framing block hui hai.
+    - no-cors fetch sirf asal network failure par reject hoti hai (store band,
+      internet band, ya SSL certificate ka masla); store koi bhi HTTP jawab
+      de to resolve ho jati hai. Is se browser ka error page pakra jata hai,
+      jo warna kamyab load jaisa lagta hai.
+  */
+  function checkStoreReachable(url, seq) {
+    if (!window.fetch) { fetchDone = true; fetchOk = true; return; }
+    var timedOut = false;
+    var ctrl = ("AbortController" in window) ? new AbortController() : null;
+    var abortTimer = ctrl ? setTimeout(function () { timedOut = true; ctrl.abort(); }, 9000) : null;
+    fetch(url, {
+      mode: "no-cors",
+      cache: "no-store",
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function () {
+      if (abortTimer) clearTimeout(abortTimer);
+      if (seq !== attemptSeq) return;
+      fetchDone = true;
+      fetchOk = true;
+      if (succeeded || dismissed || fallbackShown) return;
+      if (frameReady) hideLoader();
+      else if (frameBlank) scheduleBlankCheck(seq, 1500);
+    }).catch(function () {
+      if (abortTimer) clearTimeout(abortTimer);
+      if (seq !== attemptSeq) return;
+      fetchDone = true;
+      if (timedOut) {
+        /* Jaanch slow hai, store ka qasoor sabit nahi hua — frame par bharosa karo. */
+        fetchOk = true;
+        if (frameReady && !succeeded && !dismissed && !fallbackShown) hideLoader();
+        return;
+      }
+      fetchOk = false;
+      if (succeeded || dismissed || fallbackShown) return;
+      /* Thodi dair frame ko bhi mauqa do, phir doosra address / panel. */
+      clearTimeout(failTimer);
+      failTimer = setTimeout(function () {
+        if (seq === attemptSeq) failAttempt("blocked");
+      }, 700);
+    });
+  }
+
+  function startAttempt(index, setSrc, switching) {
+    attempt = index;
+    var seq = ++attemptSeq;
+    succeeded = false;
+    fallbackShown = false;
+    frameReady = false;
+    frameBlank = false;
+    fetchDone = false;
+    fetchOk = false;
+    clearAttemptTimers();
+    showLoader(switching);
+    if (setSrc) frame.src = HOSTS[index];
+    checkStoreReachable(HOSTS[index], seq);
+    attemptTimer = setTimeout(function () {
+      if (seq !== attemptSeq || succeeded || dismissed || fallbackShown) return;
+      failAttempt(frameIsBlank() ? "blocked" : "slow");
+    }, ATTEMPT_MS);
+  }
+
+  frame.addEventListener("load", function () {
+    if (succeeded || dismissed || fallbackShown) return;
+    var seq = attemptSeq;
+    if (frameIsBlank()) {
+      frameBlank = true;
+      scheduleBlankCheck(seq, 2500);
+      return;
+    }
+    frameBlank = false;
+    frameReady = true;
+    if (fetchDone) {
+      if (fetchOk) hideLoader();
+      /* fetch fail hua tha to failAttempt pehle se schedule hai (error page). */
+      return;
+    }
+    /* Rasai ki jaanch ko thodi mohlat do, taake fail hua frame apna khaali
+       error page dikhaye baghair panel aa jaye. Jaanch phir bhi pending ho
+       to frame ke load par bharosa kar lo. */
+    clearTimeout(graceTimer);
+    graceTimer = setTimeout(function () {
+      if (seq !== attemptSeq || succeeded || dismissed || fallbackShown) return;
+      if (!(fetchDone && !fetchOk)) hideLoader();
+    }, 1500);
+  });
+  document.getElementById("btnDismiss").addEventListener("click", function () {
+    dismissed = true;
+    clearAttemptTimers();
+    loader.classList.add("hide");
+    finishProgress();
+    refreshIcon.classList.remove("spin");
+  });
+
+  /* Pehli attempt: HTML mein laga hua bina-www wala address hi load ho raha hai,
+     src dobara set karne se page do dafa load hoga, is liye setSrc false hai. */
+  startAttempt(0, false, false);
+
+  /* ---------- refresh: hamesha pehle (bina www) address se shuru ---------- */
+  function refreshStore() {
+    refreshIcon.classList.add("spin");
+    dismissed = false;
+    startAttempt(0, true, false);
+    toast("Store refresh ho raha hai…");
+  }
+  document.getElementById("btnRefresh").addEventListener("click", refreshStore);
+  document.getElementById("btnRetry").addEventListener("click", refreshStore);
+
+  /* ---------- share ---------- */
+  document.getElementById("btnShare").addEventListener("click", function () {
+    var data = {
+      title: "Shaheen Store",
+      text: "Shaheen Store — Official Store. Yahan se kholo:",
+      url: STORE_URL
+    };
+    if (navigator.share) {
+      navigator.share(data).catch(function (err) {
+        if (err && err.name === "AbortError") return;
+        copyLink();
+      });
+    } else {
+      copyLink();
+    }
+  });
+  function copyLink() {
+    function done() { toast("Link copy ho gaya! Kahin bhi paste kar do."); }
+    function fail() { toast("Link copy nahi hua — Open Store se khol lo."); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(STORE_URL).then(done, function () { legacyCopy(done, fail); });
+    } else {
+      legacyCopy(done, fail);
+    }
+  }
+  function legacyCopy(done, fail) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = STORE_URL;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) done(); else fail();
+    } catch (e) { fail(); }
+  }
+
+  /* ---------- fullscreen ---------- */
+  function toggleFullscreen() {
+    var doc = document;
+    var fsEl = doc.fullscreenElement || doc.webkitFullscreenElement;
+    if (fsEl) {
+      (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc);
+      return;
+    }
+    var req = wrap.requestFullscreen || wrap.webkitRequestFullscreen;
+    if (req) {
+      var p = req.call(wrap);
+      if (p && p.catch) p.catch(function () { toast("Full screen is browser mein nahi khula."); });
+    } else {
+      toast("Full screen is browser mein supported nahi hai.");
+    }
+  }
+  document.getElementById("btnFull").addEventListener("click", toggleFullscreen);
+
+  /* ---------- keyboard shortcuts ---------- */
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+    var k = (e.key || "").toLowerCase();
+    if (k === "r") refreshStore();
+    else if (k === "f") toggleFullscreen();
+  });
+
+  /* ---------- online / offline ---------- */
+  function showBanner(msg, ok, sticky) {
+    banner.textContent = msg;
+    banner.className = "show" + (ok ? " ok" : "");
+    clearTimeout(bannerTimer);
+    if (!sticky) {
+      bannerTimer = setTimeout(function () { banner.className = ""; }, 3500);
+    }
+  }
+  var liveDot = document.getElementById("liveDot");
+  var brandStatus = document.getElementById("brandStatus");
+  function updateNet(fromEvent) {
+    var online = navigator.onLine;
+    liveDot.classList.toggle("off", !online);
+    liveDot.setAttribute("aria-label", online ? "Online" : "Offline");
+    brandStatus.textContent = online ? "Online" : "Offline";
+    if (online) {
+      if (fromEvent) {
+        showBanner("Internet wapis aa gaya! Store refresh kar lo agar load na hua ho.", true, false);
+      } else {
+        banner.className = "";
+      }
+    } else {
+      showBanner("Internet band hai — connection check karo, store abhi load nahi hoga.", false, true);
+    }
+  }
+  window.addEventListener("offline", function () { updateNet(true); });
+  window.addEventListener("online", function () { updateNet(true); });
+  updateNet(false);
+})();
+</script>
+</body>
+</html>

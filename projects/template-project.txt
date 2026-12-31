@@ -1,0 +1,46 @@
+NAYA PROJECT BANANE KA TEMPLATE
+================================
+1. Isi projects/ folder mein nayi file banao, maslan: project-7.js
+2. Neeche wala FREE ya PREMIUM template copy karke us file mein paste karo.
+3. Naam, info, photo aur link apne project ke hisab se badal do.
+4. index.html kholo aur "NAYE PROJECT KI LINE" wali jagah ye line add karo:
+     <script src="projects/project-7.js"></script>
+5. Commit changes — Vercel khud live kar dega.
+
+---------- FREE PROJECT TEMPLATE ----------
+window.PROJECTS = window.PROJECTS || [];
+window.PROJECTS.push({
+  name: "Project ka Naam",
+  info: "Project ki mukhtasar information",
+  image: "https://photo-ka-link.jpg",
+  type: "free",
+  link: "https://project-ka-link.com",
+});
+
+---------- PREMIUM PROJECT TEMPLATE ----------
+window.PROJECTS = window.PROJECTS || [];
+window.PROJECTS.push({
+  name: "Premium Project ka Naam",
+  info: "Project ki mukhtasar information",
+  image: "https://photo-ka-link.jpg",
+  type: "premium",
+  price: "Rs 999",
+  link: "https://premium-link.com",
+  password: "shaheen-premium-786",
+});
+
+⚠️ KHAS BAAT: Premium template mein link aur password code mein
+saaf nazar aate hain — jo code dekhega wo link le lega.
+Asli premium project ke liye store page ke neeche
+"Premium Lock Tool" se locked line banao aur link + password
+ki jagah wo paste karo, is tarah:
+
+window.PROJECTS = window.PROJECTS || [];
+window.PROJECTS.push({
+  name: "Premium Project ka Naam",
+  info: "Project ki mukhtasar information",
+  image: "https://photo-ka-link.jpg",
+  type: "premium",
+  price: "Rs 999",
+  locked: { salt: "...", iv: "...", data: "..." },
+});

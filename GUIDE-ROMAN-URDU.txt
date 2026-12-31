@@ -1,0 +1,67 @@
+SHAHEEN TV STORE — FOLDERS WALA VERSION
+=======================================
+Admin panel nahi hai. Har cheez alag folder mein hai,
+projects manually add/edit hote hain. Design same hai.
+
+FOLDERS:
+--------
+index.html            Store ka main page
+projects/             Har project ki apni alag file
+  project-1.js          Project 1
+  project-2.js          Project 2
+  ...                   (project-6.js tak sample hain)
+  template-project.txt  Naya project banane ka template
+settings/settings.js  Store ka naam, WhatsApp number, theme
+css/style.css         Design (chherne ki zaroorat nahi)
+js/engine.js          Engine code (chherne ki zaroorat nahi)
+vercel.json, 404.html, README.md, ye guide
+
+GITHUB PAR UPLOAD:
+------------------
+Zip extract karke saari files AUR folders repository ke
+ROOT mein upload karein -> Commit changes.
+Vercel khud deploy kar dega.
+(Computer se folders samet drag karna sab se asaan hai.
+Phone se har file ke liye Add file -> Create new file mein
+poora path likhein, maslan: projects/project-1.js
+phir code paste karke Commit karein.)
+
+NAYA PROJECT ADD KARNA:
+-----------------------
+1. GitHub par projects/ folder kholein ->
+   Add file -> Create new file.
+2. Naam likhein: project-7.js
+   (template-project.txt wala template copy-paste karein,
+   naam/photo/link apne project ka likhein)
+3. Commit changes.
+4. Phir index.html kholein -> pencil (Edit) ->
+   "NAYE PROJECT KI LINE" wali jagah ye line add karein:
+     <script src="projects/project-7.js"></script>
+5. Commit changes. Vercel 1 minute mein live kar dega.
+   Jo line sab se upar hogi, wo project pehle dikhega.
+
+PROJECT CHANGE / DELETE:
+------------------------
+- Change: Sirf us project ki file kholo (maslan
+  projects/project-1.js), edit karo, Commit.
+- Delete: index.html se us project ki script wali line
+  hata do (file bhi delete kar sakte ho).
+- Settings: settings/settings.js mein WhatsApp number,
+  store ka naam, theme badlo.
+
+FREE / PREMIUM:
+---------------
+- type: "free"    = click par direct open
+- type: "premium" = password ke baad open, price bhi likho
+- ⚠️ Premium link/password code mein saaf nazar aate hain.
+  Asli premium ke liye store page ke neeche
+  "Premium Lock Tool" se locked line banao aur
+  link + password ki jagah paste karo (template mein
+  misaal di hai). Phir code dekh kar bhi link nahi milega.
+
+PEHLI DAFA:
+-----------
+1. settings/settings.js mein apna WhatsApp number likho.
+2. Sample projects (project-1 se 6) apne asal projects
+   se badal do. Premium demo password: 1234.
+3. Store refresh karke check karo.
