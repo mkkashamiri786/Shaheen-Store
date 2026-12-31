@@ -4,9 +4,9 @@
    Sab cheezein " " quotes ke andar likho. */
 window.PROJECTS = window.PROJECTS || [];
 window.PROJECTS.push({
-  name: "Ai Toolkit 2.0",
-  info: "Our Tools and Entertainment App",
-  image: "https://i.postimg.cc/L829W7hT/2719095-ico.png",
+  name: "Al-Quran",
+  info: "Read and explore the Holy Quran with beautiful Islamic design. Quran Kareem for daily recitation and spiritual guidance.",
+  image: "https://i.postimg.cc/CK1zP1Kx/file-000000009eac91f48beba35923f5ef15.png",
   type: "free",
-  link: "https://ai-toolkits-ten.vercel.app/#download",
+  link: "YOUR_PROJECT_LINK",
 });
