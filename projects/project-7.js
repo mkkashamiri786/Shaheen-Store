@@ -8,5 +8,5 @@ window.PROJECTS.push({
   info: "Apni date of birth enter karo aur seconds mein apni exact age years, months aur days mein calculate karo.",
   image: "https://i.postimg.cc/5Nw8c6qT/file-00000000daf09208978edfe54950a16f.png",
   type: "free",
-  link: "http://shaheen-hosting.xo.je/view.php?site=life-measured",
+  link: "https://age-calculator-mocha-phi.vercel.app/",
 });
