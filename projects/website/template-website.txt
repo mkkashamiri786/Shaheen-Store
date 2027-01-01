@@ -1,0 +1,33 @@
+🌐 WEBSITE CATEGORY — NAYA PRODUCT TEMPLATE (v3.0)
+==================================================
+1. Isi folder (projects/website/) mein nayi file banao,
+   maslan: website-8-meri-website.js
+2. Neeche wala template copy karke us file mein paste karo.
+3. Naam, info, photo aur link apni website ka likho.
+4. index.html kholo, "🌐 WEBSITE" wale hisse mein ye line add karo:
+     <script src="projects/website/website-8-meri-website.js"></script>
+5. Commit changes — Vercel khud live kar dega.
+
+---------- FREE WEBSITE TEMPLATE ----------
+window.PROJECTS = window.PROJECTS || [];
+window.PROJECTS.push({
+  name: "Website ka Naam",
+  info: "Website ki mukhtasar information",
+  image: "https://photo-ka-link.jpg",
+  type: "free",
+  category: "website",
+  link: "https://meri-website.com",
+});
+
+---------- PREMIUM WEBSITE TEMPLATE ----------
+window.PROJECTS = window.PROJECTS || [];
+window.PROJECTS.push({
+  name: "Premium Website ka Naam",
+  info: "Website ki mukhtasar information",
+  image: "https://photo-ka-link.jpg",
+  type: "premium",
+  category: "website",
+  price: "Rs 999",
+  locked: { salt: "...", iv: "...", data: "..." },
+});
+(Premium locked line ke liye Muse ko link + password bhej do.)

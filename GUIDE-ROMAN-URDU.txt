@@ -1,0 +1,143 @@
+SHAHEEN TV STORE — PROFESSIONAL CATEGORY UI v3.0
+=================================================
+Admin panel nahi hai. Store ab 3 categories mein hai.
+Har category ka ALAG FOLDER hai, aur har product ki
+ALAG FILE usi folder mein hai.
+
+CATEGORIES:
+-----------
+🌐 Website           -> projects/website/
+   Button: "Open Website" (neela)
+💻 Code & ZIP Files  -> projects/code-zip/
+   Button: "Download Code" (jamni)
+📱 App & APK         -> projects/app-apk/
+   Button: "Download APK" (hara)
+
+UI MEIN KYA HAI:
+----------------
+- Upar 4 bare category cards: All Products, Website,
+  Code & ZIP Files, App & APK — har ek par us category
+  ke products ki ginti bhi likhi aati hai
+- Card par click = sirf us category ke products
+- Neeche filter chips bhi category wise hain, aur un ke
+  sath Free / Premium / Favorites bhi hai. Dono ek sath
+  chal sakte hain (maslan App & APK + Free)
+- Desktop ke upar wale menu aur mobile ki neeche wali
+  navigation mein bhi categories hain:
+  Home | Website | Code & ZIP | App & APK | Search
+- Har product card par category ka rang-daar chip hai
+- Search mein website / code / zip / apk / app likhne
+  se bhi products mil jate hain
+- Dark / Light mode, favorites, share, quick-view aur
+  premium password system pehle ki tarah hai
+
+ABHI KI SETTING:
+----------------
+🌐 Website (7 products):
+   Shaheen Blogger, Shaheen Sports TV, GitHub Manager,
+   Malti Downloader, Terabox Player, Age Calculator,
+   Al-Quran
+💻 Code & ZIP Files (0 products):
+   Folder aur template tayyar hai. Pehli code/ZIP file
+   add karte hi ye category live ho jayegi. Tab tak
+   "Jald Aa Raha Hai" dikhega.
+   Note: 2 example files (Portfolio Template aur
+   SHAHEEN-MD Bot) is folder mein hain lekin band hain,
+   kyunke un ke links placeholder (example.com) hain.
+   Sahi link likh kar index.html mein un ki line on
+   kar do to wo store par aa jayenge.
+📱 App & APK (3 products):
+   Ai Toolkit 2.0, Muse AI, MovieBox Premium
+
+FOLDERS:
+--------
+index.html              Store ka main page
+projects/
+  website/              🌐 Website products
+    website-1-...js       Har website ki alag file
+    template-website.txt  Nayi website ka template
+  code-zip/             💻 Code & ZIP Files
+    template-code-zip.txt Nayi code/ZIP ka template
+  app-apk/              📱 App & APK
+    app-1-...js           Har app ki alag file
+    template-app-apk.txt  Nayi app ka template
+settings/settings.js    Store ka naam, logo, WhatsApp
+                        number, theme, rang
+css/style.css           Professional UI (chherna nahi)
+js/engine.js            Engine code (chherna nahi)
+store.html, Shaheen Store v1.4.APK (purani files, same)
+vercel.json, 404.html, README.md, ye guide
+
+NAYA PRODUCT ADD KARNA:
+-----------------------
+1. Pehle category chuno: Website, Code & ZIP, ya App.
+2. GitHub par us category ka folder kholo, maslan
+   projects/app-apk/ -> Add file -> Create new file.
+3. Naam likho: app-4-meri-app.js
+   (usi folder ke template-app-apk.txt wala template
+   copy-paste karo, naam/photo/link apna likho)
+4. Commit changes.
+5. Phir index.html kholo -> pencil (Edit) -> usi
+   category wale hisse mein ye line add karo:
+     <script src="projects/app-apk/app-4-meri-app.js"></script>
+6. Commit changes. Vercel 1 minute mein live kar dega.
+
+KHAS LINE (category):
+---------------------
+Har product file mein ye line hoti hai:
+  category: "website",
+Folder ke hisab se sirf ye 3 naam chalein ge:
+  "website"   🌐 Website ke liye
+  "code-zip"  💻 Code & ZIP Files ke liye
+  "app-apk"   📱 App & APK ke liye
+
+PRODUCT CHANGE / DELETE:
+------------------------
+- Change: Sirf us product ki file kholo (maslan
+  projects/website/website-1-shaheen-blogger.js),
+  edit karo, Commit.
+- Category badalni ho to file ko doosre category
+  folder mein le jao, category wali line badlo, aur
+  index.html mein line bhi naye folder ki kar do.
+- Delete: index.html se us product ki script wali
+  line hata do (file bhi delete kar sakte ho).
+- Settings: settings/settings.js mein WhatsApp number,
+  store ka naam, logo, theme badlo.
+
+FREE / PREMIUM:
+---------------
+- type: "free"    = click par direct open/download
+- type: "premium" = password ke baad open, price bhi likho
+- Premium link ko locked karwana ho to Muse ko link +
+  password bhejo, wo locked line bana dega. Phir code
+  dekh kar bhi link nahi milega.
+- ⚠️ Apna asal password kabhi seedha file mein mat
+  likho, khaas taur par agar GitHub repository public hai.
+
+GITHUB PAR UPLOAD (UPDATE):
+---------------------------
+Zip extract karke saari files AUR folders repository ke
+ROOT mein upload/replace karein -> Commit changes.
+Vercel khud deploy kar dega.
+Note: Purane projects/project-1.js jaisi files ab nahi
+hain — wo category folders mein chali gayi hain. GitHub
+par purani files delete kar dein taake confusion na ho:
+  projects/project-*.js (saari purani wali)
+  project-ccc.js
+(Computer se folders samet drag karna sab se asaan hai.
+Phone se har file ke liye Add file -> Create new file
+mein poora path likhein, maslan:
+  projects/website/website-1-shaheen-blogger.js
+phir code paste karke Commit karein.)
+
+DEPLOY KE BAAD CHECK:
+---------------------
+1. settings/settings.js mein apna WhatsApp number likho
+   (abhi khaali hai, is liye premium popup mein
+   "WhatsApp karein" wala button nahi dikhta).
+2. Store khol kar check karo: 4 category cards
+   (All 10, Website 7, Code & ZIP 0, App & APK 3),
+   har category par click karke products, search,
+   Free/Premium filter, dark/light toggle.
+3. Mobile par neeche wali navigation check karo:
+   Home, Website, Code & ZIP, App & APK, Search.
