@@ -1,0 +1,142 @@
+SHAHEEN TV STORE — ULTRA PROFESSIONAL UI v2.6
+==============================================
+Admin panel nahi hai. Har cheez alag folder mein hai,
+projects manually add/edit hote hain. Design ultra
+professional level par upgrade ho gaya hai, lekin
+saare projects, links aur premium system same hain.
+
+v2.6 UPDATE:
+------------
+- Header mein S ki jagah aapki logo image lag gayi
+  Footer aur browser tab mein bhi wahi image hai
+- Logo badalna ho to settings/settings.js mein
+  logoImage wali line mein naya link likh do
+
+v2.5 UPDATE:
+------------
+- Bottom navigation se Free wala button khatam
+  Ab neeche sirf Home, Search, Premium, Channel
+  hain. Free filter upar chips mein mojood hai.
+
+v2.4 UPDATE:
+------------
+- Featured wala sort dropdown khatam
+- Bottom navigation mein Free ka naam pakka
+  visible kar diya hai
+
+v2.3 UPDATE:
+------------
+- Premium Lock Tool wala section khatam
+  (footer wala link bhi gaya)
+- Bottom navigation mein Free ka naam fix
+- Premium link locked karwana ho to Muse ko
+  link + password bhejo, locked line bana dega
+
+v2.2 UPDATE:
+------------
+- Upar wala bara hero section khatam kar diya hai
+  (headline, buttons, Store Overview panel)
+- Ab store khulte hi seedha search aur products
+  nazar aate hain
+- Theme button ka sun/moon bug bhi fix hai
+
+v2.1 MOBILE FRIENDLY UPDATE:
+----------------------------
+- Mobile par har row mein 2 bare saaf cards
+  (pehle 3 chhote cards the, parhna mushkil tha)
+- Hero chhota, products jaldi nazar aate hain
+- Search bar upar chipki rehti hai (sticky),
+  filter chips side par swipe hote hain
+- Saare button bare hain, ungli se asaan tap
+- Product/premium popup neeche se khulta hai
+  (bottom sheet, app jaisa)
+- Desktop design bilkul same hai
+
+v2.0 MEIN NAYA KYA HAI:
+-----------------------
+- Premium hero section + live store overview
+  (total / free / premium products ki ginti)
+- Smart search + All / Free / Premium / Favorites
+  filter
+- Product par click = quick-view popup
+- Share button = product ka direct link copy/share
+- Dil (heart) button = favorites, save ho jate hain
+- Dark / Light mode toggle (upar moon/sun button)
+- Mobile par app jaisi bottom navigation
+- Category chip khud ban jata hai. Chaho to project
+  file mein ye optional lines bhi likh sakte ho:
+    category: "Tools",
+    featured: true,     (product sab se pehle)
+    version: "2.0",
+
+FOLDERS:
+--------
+index.html            Store ka main page
+projects/             Har project ki apni alag file
+  project-1.js          Project 1
+  project-2.js          Project 2
+  ...                   (project-8.js tak mojood hain)
+  template-project.txt  Naya project banane ka template
+settings/settings.js  Store ka naam, WhatsApp
+                      number, theme, rang
+css/style.css         Ultra UI design (chherna nahi)
+js/engine.js          Engine code (chherna nahi)
+store.html, Shaheen Store v1.4.APK (purani files, same)
+vercel.json, 404.html, README.md, ye guide
+
+GITHUB PAR UPLOAD (UPDATE):
+---------------------------
+Zip extract karke saari files AUR folders repository ke
+ROOT mein upload/replace karein -> Commit changes.
+Vercel khud deploy kar dega.
+(Computer se folders samet drag karna sab se asaan hai.
+Phone se har file ke liye Add file -> Create new file mein
+poora path likhein, maslan: css/style.css
+phir code paste karke Commit karein.)
+Note: projects/ folder ki apni files replace karne ki
+zaroorat nahi, wo same hain. Asal change index.html,
+css/style.css, js/engine.js aur settings/settings.js
+mein hai.
+
+NAYA PROJECT ADD KARNA:
+-----------------------
+1. GitHub par projects/ folder kholein ->
+   Add file -> Create new file.
+2. Naam likhein: project-9.js
+   (template-project.txt wala template copy-paste karein,
+   naam/photo/link apne project ka likhein)
+3. Commit changes.
+4. Phir index.html kholein -> pencil (Edit) ->
+   "NAYE PROJECT KI LINE" wali jagah ye line add karein:
+     <script src="projects/project-9.js"></script>
+5. Commit changes. Vercel 1 minute mein live kar dega.
+   Jo line sab se upar hogi, wo project pehle dikhega.
+
+PROJECT CHANGE / DELETE:
+------------------------
+- Change: Sirf us project ki file kholo (maslan
+  projects/project-1.js), edit karo, Commit.
+- Delete: index.html se us project ki script wali line
+  hata do (file bhi delete kar sakte ho).
+- Settings: settings/settings.js mein WhatsApp number,
+  store ka naam, theme badlo.
+
+FREE / PREMIUM:
+---------------
+- type: "free"    = click par direct open
+- type: "premium" = password ke baad open, price bhi likho
+- ⚠️ Premium link/password code mein saaf nazar aate hain.
+  Asli premium ke liye Muse ko link + password bhejo,
+  wo locked line bana dega, use link + password ki
+  jagah paste karo (template mein misaal di hai).
+  Phir code dekh kar bhi link nahi milega.
+
+PEHLI DAFA / DEPLOY KE BAAD CHECK:
+----------------------------------
+1. settings/settings.js mein apna WhatsApp number likho
+   (abhi khaali hai, is liye premium popup mein
+   "WhatsApp karein" wala button nahi dikhta).
+2. Store khol kar check karo: seedha 8 products,
+   search, Free/Premium filter, kisi product ka
+   quick-view aur dark/light toggle.
+3. Mobile par neeche bottom navigation bhi check karo.
