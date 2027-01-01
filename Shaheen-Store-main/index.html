@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  SHAHEEN TV STORE — Ultra Professional UI v2.6
+  (admin panel nahi hai, har project manually edit hota hai)
+
+  FOLDERS:
+    projects/   Har project ki apni alag file (project-1.js ...)
+    settings/   Store ka naam, WhatsApp number, theme
+    css/        Ultra UI design (chherne ki zaroorat nahi)
+    js/         Engine code (chherne ki zaroorat nahi)
+    index.html  Ye file — projects yahan se load hote hain
+
+  NAYA PROJECT: projects/ mein nayi file banao aur is file
+  mein "NAYE PROJECT KI LINE" wali jagah us ki line add karo.
+  ============================================================
+-->
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SHAHEEN TV STORE — Free & Premium Products | Shaheen TV Developers</title>
+<meta name="description" content="SHAHEEN TV STORE by Shaheen TV Developers. Free products direct open karein, Premium products password ke baad unlock karein.">
+<meta name="theme-color" content="#07070d">
+<meta name="robots" content="index,follow">
+<meta name="author" content="Shaheen TV Developers">
+<link rel="icon" type="image/png" href="https://i.postimg.cc/bYHSw4WF/1798198911423.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SHAHEEN TV STORE">
+<meta property="og:title" content="SHAHEEN TV STORE — Free & Premium Products">
+<meta property="og:description" content="Free products direct open karein, Premium products password ke baad unlock karein.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1200&q=80">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SHAHEEN TV STORE — Free & Premium Products">
+<meta name="twitter:description" content="Free products direct open karein, Premium products password ke baad unlock karein.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1200&q=80">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>
+  /* Theme flash rokne ke liye: saved theme pehle hi laga do */
+  try {
+    var savedTheme = localStorage.getItem('shaheen-store-theme');
+    if (savedTheme === 'light' || savedTheme === 'dark') {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#products">Products par jayein</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="bg-orbs" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="head">
+    <a class="brand" href="#" onclick="goHome(event)" aria-label="SHAHEEN TV STORE home">
+      <span class="logo-mark"><img class="logo-img" src="https://i.postimg.cc/bYHSw4WF/1798198911423.png" alt="Shaheen TV Store logo"></span>
+      <span class="brand-text">
+        <span class="logo" id="brandName">SHAHEEN <span>TV</span> STORE</span>
+        <small id="brandSub">by Shaheen TV Developers</small>
+      </span>
+    </a>
+    <nav class="desktop-nav" aria-label="Store navigation">
+      <button type="button" class="nav-link is-active" data-action="filter" data-filter="all">Home</button>
+      <button type="button" class="nav-link" data-action="filter" data-filter="free">Free</button>
+      <button type="button" class="nav-link" data-action="filter" data-filter="premium">Premium</button>
+      <a class="nav-link channel-link" href="https://whatsapp.com/channel/0029VaC5Nk40VycCVuNq362Q" target="_blank" rel="noopener">Channel</a>
+    </nav>
+    <div class="head-actions">
+      <button type="button" id="themeToggle" class="icon-btn" onclick="toggleTheme()" aria-label="Dark / light mode badlein" title="Dark / Light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+      </button>
+      <button type="button" id="searchToggle" class="icon-btn" onclick="focusSearch()" aria-label="Search" title="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+      </button>
+      <a class="head-cta channel-link" href="https://whatsapp.com/channel/0029VaC5Nk40VycCVuNq362Q" target="_blank" rel="noopener">
+        <span class="live-dot" aria-hidden="true"></span> Join Channel
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <!-- ===== PRODUCTS TOOLBAR ===== -->
+  <section class="products-section" id="products">
+    <div class="section-head reveal">
+      <div>
+        <span class="section-kicker">Explore</span>
+        <h2>All Products</h2>
+      </div>
+      <p class="result-count" id="resultCount" aria-live="polite"></p>
+    </div>
+
+    <div class="toolbar reveal">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+        <input id="searchInput" type="search" placeholder="Product search karein… maslan Downloader, Quran, Bot" autocomplete="off" aria-label="Product search"
+               oninput="onSearchInput()"
+               onkeydown="if(event.key==='Enter'){render();this.blur();}else if(event.key==='Escape'){clearSearch();}">
+        <button type="button" id="clearSearchBtn" class="clear-btn" style="display:none" onclick="clearSearch()" aria-label="Search saaf karein" title="Saaf karein">&times;</button>
+      </div>
+      <div class="toolbar-row">
+        <div class="filter-chips" role="tablist" aria-label="Product filter">
+          <button type="button" class="chip is-active" data-action="filter" data-filter="all">All <b id="countAll">0</b></button>
+          <button type="button" class="chip" data-action="filter" data-filter="free">Free <b id="countFree">0</b></button>
+          <button type="button" class="chip" data-action="filter" data-filter="premium">Premium <b id="countPremium">0</b></button>
+          <button type="button" class="chip" data-action="filter" data-filter="favorites">♥ Favorites <b id="countFav">0</b></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" id="grid" aria-live="polite">
+      <div class="skeleton-card" aria-hidden="true"><i></i><b></b><span></span><em></em></div>
+      <div class="skeleton-card" aria-hidden="true"><i></i><b></b><span></span><em></em></div>
+      <div class="skeleton-card" aria-hidden="true"><i></i><b></b><span></span><em></em></div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features reveal" aria-label="Store features">
+    <article class="feature-card">
+      <span class="feature-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"></path></svg></span>
+      <h3>Fast Direct Access</h3>
+      <p>Free products ek click mein direct open — koi lambi waiting nahi.</p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"></path><path d="m9 12 2 2 4-4"></path></svg></span>
+      <h3>Secure Premium Unlock</h3>
+      <p>Premium links encrypted hain, sirf sahi password par hi khulte hain.</p>
+    </article>
+    <article class="feature-card">
+      <span class="feature-icon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"></path></svg></span>
+      <h3>WhatsApp Support</h3>
+      <p>Updates aur help ke liye official WhatsApp Channel join karein.</p>
+    </article>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-banner reveal">
+    <div>
+      <h2>Har nayi update sab se pehle payein</h2>
+      <p>Naye free aur premium products ki khabar official WhatsApp Channel par milti hai.</p>
+    </div>
+    <a class="btn btn-primary channel-link" href="https://whatsapp.com/channel/0029VaC5Nk40VycCVuNq362Q" target="_blank" rel="noopener">Channel Join Karein</a>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo-mark"><img class="logo-img" src="https://i.postimg.cc/bYHSw4WF/1798198911423.png" alt="Shaheen TV Store logo"></span>
+      <div>
+        <b id="footerBrand">SHAHEEN TV STORE</b>
+        <p>Free &amp; premium digital products by Shaheen TV Developers.</p>
+      </div>
+    </div>
+    <nav class="footer-col" aria-label="Explore">
+      <h3>Explore</h3>
+      <button type="button" data-action="filter" data-filter="all">All Products</button>
+      <button type="button" data-action="filter" data-filter="free">Free Products</button>
+      <button type="button" data-action="filter" data-filter="premium">Premium Products</button>
+      <button type="button" data-action="filter" data-filter="favorites">Favorites</button>
+    </nav>
+    <div class="footer-col">
+      <h3>Connect</h3>
+      <div id="customFooterLinks" class="footer-links"></div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span id="footerCopy">© <span id="year"></span> Shaheen TV Developers</span>
+    <span>Ultra Professional UI v2.6</span>
+  </div>
+</footer>
+
+<!-- Mobile bottom navigation -->
+<nav class="bottom-nav" aria-label="Mobile navigation">
+  <button type="button" class="bottom-item is-active" data-action="filter" data-filter="all">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V10z"></path></svg><span>Home</span>
+  </button>
+  <button type="button" class="bottom-item" onclick="focusSearch()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg><span>Search</span>
+  </button>
+  <button type="button" class="bottom-item" data-action="filter" data-filter="premium">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6L3 8z"></path></svg><span>Premium</span>
+  </button>
+  <a class="bottom-item channel-link" href="https://whatsapp.com/channel/0029VaC5Nk40VycCVuNq362Q" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"></path></svg><span>Channel</span>
+  </a>
+</nav>
+
+<button type="button" id="backTop" class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Upar jayein" title="Upar jayein">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+</button>
+
+<!-- Product quick-view popup -->
+<div class="modal-bg" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <div class="modal detail-modal">
+    <button type="button" class="modal-close" onclick="closeModal('detailModal')" aria-label="Band karein">&times;</button>
+    <div class="detail-thumb"><img id="detailImage" alt=""><span class="badge" id="detailBadge"></span></div>
+    <div class="detail-body">
+      <span class="detail-category" id="detailCategory"></span>
+      <h2 id="detailTitle">Product</h2>
+      <p id="detailInfo"></p>
+      <div class="detail-meta">
+        <span id="detailPrice" class="price"></span>
+        <span id="detailAccess" class="access-note"></span>
+      </div>
+      <div class="detail-actions" id="detailActions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Premium password popup -->
+<div class="modal-bg" id="passModal" role="dialog" aria-modal="true" aria-labelledby="passTitle">
+  <div class="modal" id="passBox">
+    <button type="button" class="modal-close" onclick="closeModal('passModal')" aria-label="Band karein">&times;</button>
+    <div class="big-lock" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path><circle cx="12" cy="15" r="1.6" fill="currentColor" stroke="none"></circle></svg>
+    </div>
+    <span class="premium-kicker">Premium Product</span>
+    <h2 id="passTitle">Premium Product</h2>
+    <p class="sub">Ye premium product hai.<br>Open karne ke liye password likhein.</p>
+    <div class="pass-wrap">
+      <input id="passInput" type="password" placeholder="Password" autocomplete="off"
+             onkeydown="if(event.key==='Enter')checkPassword()">
+      <button type="button" onclick="togglePass()" title="Password dekhein/chhupayein" aria-label="Password dekhein ya chhupayein">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+      </button>
+    </div>
+    <div class="err" id="passErr" role="alert"></div>
+    <button type="button" class="buy-btn" id="buyBtn" style="display:none" onclick="buyOnWhatsapp()">Password kharidne ke liye WhatsApp karein</button>
+    <button type="button" class="go" id="unlockBtn" onclick="checkPassword()">Unlock &amp; Open</button>
+    <button type="button" class="cancel" onclick="closeModal('passModal')">Cancel</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ============================================================
+     📦 PROJECTS YAHAN SE LOAD HOTE HAIN
+     Har project ki apni file hai:  projects/  folder mein.
+     NAYA PROJECT ADD KARNA HO TO:
+       1. projects/ folder mein nayi file banao, maslan project-9.js
+          (projects/template-project.txt se copy karo)
+       2. Neeche us ki ek line add karo, maslan:
+          <script src="projects/project-9.js"></script>
+     Jo line sab se upar hogi, wo project pehle dikhega.
+     (v2.0 note: project-9/10/11 ki purani lines hata di hain,
+      kyunke wo files zip mein mojood nahi theen aur 404 deti theen.)
+     ============================================================ -->
+<script src="projects/project-0.js"></script>
+<script src="projects/project-1.js"></script>
+<script src="projects/project-2.js"></script>
+<script src="projects/project-3.js"></script>
+<script src="projects/project-4.js"></script>
+<script src="projects/project-5.js"></script>
+<script src="projects/project-6.js"></script>
+<script src="projects/project-7.js"></script>
+<script src="projects/project-8.js"></script>
+<script src="projects/project-9.js"></script>
+<script src="projects/project-10.js"></script>
+<script src="projects/project-11.js"></script>
+<script src="projects/project-12.js"></script>
+<script src="projects/project-13.js"></script>
+<script src="projects/project-14.js"></script>
+<script src="projects/project-15.js"></script>
+<script src="projects/project-16.js"></script>
+<script src="projects/project-17.js"></script>
+<script src="projects/project-18.js"></script>
+<script src="projects/project-19.js"></script>
+<script src="projects/project-20.js"></script>
+<script src="projects/project-21.js"></script>
+<script src="projects/project-22.js"></script>
+<script src="projects/project-23.js"></script>
+<script src="projects/project-24.js"></script>
+<script src="projects/project-25.js"></script>
+<script src="projects/project-26.js"></script>
+<script src="projects/project-27.js"></script>
+<script src="projects/project-28.js"></script>
+<script src="projects/project-29.js"></script>
+<script src="projects/project-30.js"></script>
+<!-- ✏️ NAYE PROJECT KI LINE YAHAN ADD KARO (is comment ke upar) -->
+
+<script src="js/engine.js"></script>
+</body>
+</html>
