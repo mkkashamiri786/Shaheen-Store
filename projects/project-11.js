@@ -7,7 +7,7 @@ window.PROJECTS = window.PROJECTS || [];
 window.PROJECTS.push({
   name: "SHAHEEN PLAYLIST EXTRACTOR™",
   info: "Extract All YouTube Playlist Video Links with Episode Names, Thumbnails, Copy Options and TXT Download.",
-  image: "https://i.postimg.cc/26zwFxCt/images-(1).jpg",
+  image: "https://i.postimg.cc/Cxrgxk35/file-000000005d209211aab718614b82b558.png",
   type: "free",
-  link: "YOUR_DEPLOYED_WEBSITE_LINK",
+  link: "https://shaheen-store-eight.vercel.app/playlist",
 });
